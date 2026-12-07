@@ -469,3 +469,157 @@
 </body>
 
 </html>
+
+<***cool opening***>
+  <script>
+    function runJamSplatter() {
+      // 1. Create the container with SVG gooey filter and canvas
+      const container = document.createElement('div');
+      container.id = 'jam-splatter-container';
+      container.innerHTML = `
+      <svg style="position: absolute; width: 0; height: 0; pointer-events: none;">
+        <filter id="gooey-jam">
+          <feGaussianBlur in="SourceGraphic" stdDeviation="14" result="blur" />
+          <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 28 -11" result="goo" />
+          <feSpecularLighting in="goo" surfaceScale="6" specularConstant="1.1" specularExponent="35" lighting-color="#ffccd5" result="specular">
+            <fePointLight x="500" y="-200" z="350" />
+          </feSpecularLighting>
+          <feComposite in="specular" in2="goo" operator="in" result="specularOut" />
+          <feComposite in="SourceGraphic" in2="goo" operator="atop" result="texturedGoo" />
+          <feBlend in="specularOut" in2="texturedGoo" mode="screen" />
+        </filter>
+      </svg>
+      <canvas id="jam-canvas" style="position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 99999; pointer-events: none; filter: url(#gooey-jam) drop-shadow(0 12px 18px rgba(80, 0, 20, 0.7));"></canvas>
+    `;
+      document.body.appendChild(container);
+
+      const canvas = document.getElementById('jam-canvas');
+      const ctx = canvas.getContext('2d');
+
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      let blobs = [];
+      let seeds = [];
+      let startTime = null;
+
+      // 2. Generate the jam blobs
+      for (let i = 0; i < 45; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const dist = Math.random() * (Math.min(canvas.width, canvas.height) * 0.45);
+        blobs.push({
+          x: canvas.width / 2 + Math.cos(angle) * dist,
+          y: canvas.height * 0.42 + Math.sin(angle) * dist * 0.7,
+          targetRadius: 70 + Math.random() * 110,
+          currentRadius: 0,
+          vx: Math.cos(angle) * (Math.random() * 12),
+          vy: Math.sin(angle) * (Math.random() * 10),
+          dripSpeed: 8 + Math.random() * 16,
+          stretch: 1,
+          color: Math.random() > 0.3 ? '#9f1239' : '#be123c'
+        });
+      }
+
+      for (let i = 0; i < 65; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const dist = (Math.min(canvas.width, canvas.height) * 0.35) + Math.random() * (Math.max(canvas.width, canvas.height) * 0.35);
+        blobs.push({
+          x: canvas.width / 2 + Math.cos(angle) * dist,
+          y: canvas.height / 2 + Math.sin(angle) * dist,
+          targetRadius: 15 + Math.random() * 35,
+          currentRadius: 0,
+          vx: Math.cos(angle) * (Math.random() * 18),
+          vy: Math.sin(angle) * (Math.random() * 18),
+          dripSpeed: 4 + Math.random() * 14,
+          stretch: 1,
+          color: '#881337'
+        });
+      }
+
+      // 3. Generate realistic tiny jam seeds embedded inside the splatter
+      for (let i = 0; i < 90; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const dist = Math.random() * (Math.min(canvas.width, canvas.height) * 0.4);
+        seeds.push({
+          x: canvas.width / 2 + Math.cos(angle) * dist,
+          y: canvas.height * 0.42 + Math.sin(angle) * dist * 0.7,
+          vx: Math.cos(angle) * (Math.random() * 14),
+          vy: Math.sin(angle) * (Math.random() * 12),
+          dripSpeed: 8 + Math.random() * 15,
+          sizeX: 3 + Math.random() * 3,
+          sizeY: 5 + Math.random() * 4,
+          angle: Math.random() * Math.PI
+        });
+      }
+
+      // 4. Animation loop
+      function animate(timestamp) {
+        if (!startTime) startTime = timestamp;
+        const elapsed = (timestamp - startTime) / 1000;
+
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        if (elapsed <= 3.0) {
+          // Draw Jam Blobs
+          blobs.forEach(b => {
+            if (elapsed < 0.25) {
+              const progress = elapsed / 0.25;
+              b.currentRadius = b.targetRadius * (1 - Math.pow(1 - progress, 3));
+              b.x += b.vx * (1 - progress);
+              b.y += b.vy * (1 - progress);
+            } else if (elapsed < 0.7) {
+              b.currentRadius = b.targetRadius;
+              b.y += 0.6;
+            } else {
+              const slideTime = elapsed - 0.7;
+              b.y += b.dripSpeed * Math.pow(slideTime, 1.8);
+              b.stretch = 1 + (slideTime * 0.65);
+            }
+
+            ctx.save();
+            ctx.translate(b.x, b.y);
+            ctx.scale(1, b.stretch);
+            ctx.beginPath();
+            ctx.arc(0, 0, b.currentRadius, 0, Math.PI * 2);
+            ctx.fillStyle = b.color;
+            ctx.fill();
+            ctx.restore();
+          });
+
+          // Draw Embedded Seeds moving with the jam
+          seeds.forEach(s => {
+            if (elapsed < 0.25) {
+              const progress = elapsed / 0.25;
+              s.x += s.vx * (1 - progress);
+              s.y += s.vy * (1 - progress);
+            } else if (elapsed >= 0.7) {
+              const slideTime = elapsed - 0.7;
+              s.y += s.dripSpeed * Math.pow(slideTime, 1.8);
+            }
+
+            ctx.save();
+            ctx.translate(s.x, s.y);
+            ctx.rotate(s.angle);
+            ctx.beginPath();
+            // Draw tiny golden-brown seed oval shape
+            ctx.ellipse(0, 0, s.sizeX, s.sizeY, 0, 0, Math.PI * 2);
+            ctx.fillStyle = '#fde047'; // Seed highlight color
+            ctx.fill();
+            ctx.lineWidth = 0.8;
+            ctx.strokeStyle = '#854d0e'; // Seed border outline
+            ctx.stroke();
+            ctx.restore();
+          });
+
+          requestAnimationFrame(animate);
+        } else {
+          // Clean removal when done
+          container.remove();
+        }
+      }
+
+      requestAnimationFrame(animate);
+    }
+
+    window.addEventListener('DOMContentLoaded', runJamSplatter);
+  </script>
