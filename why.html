@@ -1,72 +1,32 @@
 <!doctype html>
-<html lang="en" data-theme="calm">
+<html lang="en" data-theme="coffee">
 
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Why Homemade — Bistro</title>
+  <title>Glenallen Jams &amp; Jellies — Small Batch &amp; Homemade</title>
   <meta name="description"
-    content="Why small-batch homemade jam and jelly beats the big brands: real fruit, simple ingredients and a name on every jar." />
+    content="Small-batch homemade jams and jellies crafted by hand, from strawberry and blueberry to raspberry. Jars from 4 oz to 16 oz." />
+
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Why Homemade — Bistro" />
+  <meta property="og:title" content="Glenallen Jams &amp; Jellies — Small Batch &amp; Homemade" />
   <meta property="og:description"
-    content="Why small-batch homemade jam and jelly beats the big brands: real fruit, simple ingredients and a name on every jar." />
+    content="Small-batch homemade jams and jellies crafted by hand, from strawberry and blueberry to raspberry. Jars from 4 oz to 16 oz." />
+
   <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
   <link href="https://cdn.jsdelivr.net/npm/daisyui@5/themes.css" rel="stylesheet" type="text/css" />
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 
+  <!-- FONTS: Shrikhand (headings), Nunito (body), Caveat (handwritten touches) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Lora:wght@500..700&family=Nunito+Sans:opsz,wght@6..12,400..700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Nunito:wght@400..800&family=Caveat:wght@500;700&display=swap"
     rel="stylesheet" />
 
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml" />
-  <meta name="theme-color" content="#fcf6f5" />
+  <meta name="theme-color" content="#231a22" />
   <link rel="stylesheet" href="styles.css" />
-  <style>
-    /* Calm theme: soft blush backgrounds with a deeper rose for buttons and links. */
-    :root[data-theme="calm"] {
-      color-scheme: light;
-      --color-base-100: #fcf6f5;
-      --color-base-200: #f6e7e7;
-      --color-base-300: #ead3d5;
-      --color-base-content: #3a2f31;
-      --color-primary: #b84f6b;
-      --color-primary-content: #ffffff;
-      --color-secondary: #c9a9ad;
-      --color-secondary-content: #2e2124;
-      --color-accent: #f0c9d1;
-      --color-accent-content: #3d2429;
-      --color-neutral: #4a3a3e;
-      --color-neutral-content: #fcf6f5;
-      --color-info: #6f9bb0;
-      --color-info-content: #10202a;
-      --color-success: #6a9a7e;
-      --color-success-content: #0f2418;
-      --color-warning: #d4b872;
-      --color-warning-content: #2b2208;
-      --color-error: #b9736b;
-      --color-error-content: #2a0f0c;
-      --radius-selector: 1rem;
-      --radius-field: 0.5rem;
-      --radius-box: 1rem;
-      --size-selector: 0.25rem;
-      --size-field: 0.25rem;
-      --border: 1px;
-      --depth: 0;
-      --noise: 0;
-    }
-
-    /* Fonts: Lora for headings, Nunito Sans for everything else. */
-    body {
-      font-family: "Nunito Sans", system-ui, sans-serif;
-    }
-
-    .font-display {
-      font-family: "Lora", Georgia, serif;
-    }
-  </style>
 </head>
 
 <body class="bg-base-100 text-base-content">
@@ -88,84 +48,43 @@
           </svg></summary>
         <ul
           class="menu dropdown-content bg-base-100 text-base-content border border-base-content/10 rounded-box z-40 mt-3 w-56 p-2 shadow-xl text-base">
-          <li class="menu-title">Homes</li>
-          <li><a href="index.html">Home 1</a></li>
-          <li><a href="index-2.html">Home 2</a></li>
-          <li><a href="index-3.html">Home 3</a></li>
+          <li class="menu-title">Home</li>
+          <li><a href="index.html">Home</a></li>
           <li class="menu-title">Pages</li>
-          <li><a href="menu.html">Menu</a></li>
-          <li><a href="why.html" aria-current="page">Why?</a></li>
-          <li><a href="elements.html">Elements</a></li>
+          <li><a href="menu.html">Flavors</a></li>
+          <li><a href="why.html">Why?</a></li>
         </ul>
       </details>
       <!-- ===== END PHONE MENU ===== -->
       <!-- ===== LINKS, LEFT (wide screens) ===== -->
       <ul class="menu menu-horizontal hidden lg:flex gap-1 text-base">
-        <li><a href="menu.html">Menu</a></li>
-        <li><a href="why.html" aria-current="page">Why?</a></li>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="menu.html">Flavors</a></li>
+        <li><a href="why.html">Why?</a></li>
       </ul>
       <!-- ===== END LINKS, LEFT (wide screens) ===== -->
-      <!-- ===== HOMES MENU (wide screens) ===== -->
-      <details class="dropdown hidden lg:block">
-        <summary class="btn btn-ghost text-inherit text-base font-normal gap-1">Homes <svg class="size-4"
-            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-            stroke-linejoin="round" aria-hidden="true">
-            <path d="m6 9 6 6 6-6" />
-          </svg></summary>
-        <div
-          class="dropdown-content bg-base-100 text-base-content border border-base-content/10 rounded-box z-40 mt-3 w-[38rem] p-3 shadow-xl">
-          <ul class="grid grid-cols-3 gap-2">
-            <li>
-              <a class="block rounded-box p-2 hover:bg-base-200 focus-visible:bg-base-200" href="index.html">
-                <img class="aspect-video w-full rounded-field object-cover" src="img/dining-room.jpg" width="1920"
-                  height="1080" loading="lazy" alt="" />
-                <span class="mt-2 block font-semibold">Home 1</span>
-                <span class="block text-sm text-base-content/70">A film of the dining room behind the headline</span>
-              </a>
-            </li>
-            <li>
-              <a class="block rounded-box p-2 hover:bg-base-200 focus-visible:bg-base-200" href="index-2.html">
-                <img class="aspect-video w-full rounded-field object-cover" src="img/kitchen-wide.jpg" width="1920"
-                  height="1080" loading="lazy" alt="" />
-                <span class="mt-2 block font-semibold">Home 2</span>
-                <span class="block text-sm text-base-content/70">Three photos that turn by themselves</span>
-              </a>
-            </li>
-            <li>
-              <a class="block rounded-box p-2 hover:bg-base-200 focus-visible:bg-base-200" href="index-3.html">
-                <img class="aspect-video w-full rounded-field object-cover" src="img/dish-risotto.jpg" width="900"
-                  height="675" loading="lazy" alt="" />
-                <span class="mt-2 block font-semibold">Home 3</span>
-                <span class="block text-sm text-base-content/70">Tonight's specials on a chalkboard beside a
-                  plate</span>
-              </a>
-            </li>
-          </ul>
-        </div>
-      </details>
-      <!-- ===== END HOMES MENU (wide screens) ===== -->
     </div>
     <div class="navbar-center">
       <a class="font-display text-2xl md:text-3xl font-bold tracking-tight" href="index.html">
-        Bistro<span class="text-primary">.</span>
+        Glenallen J&amp;J<span class="text-primary">.</span>
       </a>
     </div>
     <div class="navbar-end flex-1 w-auto gap-2">
       <!-- ===== LINKS, RIGHT (wide screens) ===== -->
       <ul class="menu menu-horizontal hidden lg:flex gap-1 text-base">
-        <li><a href="elements.html">Elements</a></li>
       </ul>
       <!-- ===== END LINKS, RIGHT (wide screens) ===== -->
-      <a class="btn btn-primary btn-sm md:btn-md" href="menu.html">See Flavors</a>
     </div>
   </nav>
   <!-- ===== END NAV ===== -->
 
   <!-- ===== PAGE HEADER ===== -->
   <header class="page-hero relative overflow-hidden bg-neutral text-white">
-    <img class="absolute inset-0 size-full object-cover object-[50%_60%]" src="img/jam-cherry.jpg" width="1600"
-      height="2400" fetchpriority="high" alt="" />
-    <div class="slide-scrim"></div>
+    <img class="absolute inset-0 size-full object-cover object-[50%_52%]"
+      src="https://images.pexels.com/photos/26727860/pexels-photo-26727860.jpeg?auto=compress&cs=tinysrgb&w=1600"
+      width="1600" height="2400" fetchpriority="high"
+      alt="Homemade strawberry jam jar topped with burlap and twine surrounded by fresh strawberries" />
+    <div class="absolute inset-0 bg-black/55"></div>
     <div class="hero-rise relative max-w-6xl mx-auto px-6 py-20 md:py-28">
       <nav class="breadcrumbs text-sm mb-4" aria-label="Breadcrumb">
         <ul>
@@ -173,9 +92,10 @@
           <li><span aria-current="page">Why?</span></li>
         </ul>
       </nav>
-      <p class="eyebrow font-bold uppercase tracking-widest text-xs mb-3">Jam · Jelly · Small batch</p>
+      <p class="eyebrow text-primary font-bold uppercase tracking-widest text-xs mb-3">Jam · Jelly · Small batch</p>
       <h1 class="font-display text-5xl md:text-7xl font-bold mb-4">Why homemade wins</h1>
-      <p class="text-lg max-w-xl">Real fruit, a short ingredient list, and a person who stood at the stove.</p>
+      <p class="text-lg max-w-xl opacity-90">Real fruit, a short ingredient list, and a person who stood at the stove.
+      </p>
     </div>
   </header>
   <!-- ===== END PAGE HEADER ===== -->
@@ -317,7 +237,7 @@
   <footer class="bg-base-300 text-base-content">
     <div class="max-w-6xl mx-auto px-6 py-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
       <div>
-        <a class="font-display text-2xl font-bold" href="index.html">Bistro<span class="text-primary">.</span></a>
+        <a class="font-display text-2xl font-bold" href="index.html">Glenallen J&amp;J</a>
         <p class="mt-3 opacity-80 max-w-xs">A Cleveland homemade jelly and jam business.</p>
         <div class="flex gap-2 mt-5">
           <a class="btn btn-ghost btn-square btn-sm" href="https://www.instagram.com/" aria-label="Instagram"><svg
@@ -383,6 +303,8 @@
             <li>Jars of jams and preserves: Photo by <a class="link"
                 href="https://www.pexels.com/photo/jars-of-jams-and-preserves-17986741/">Dušan Cvetanović</a> via
               Pexels.</li>
+            <li>Strawberry jam jar with burlap lid: Photo by <a class="link"
+                href="https://www.pexels.com/photo/26727860/">Merve Nur Türker</a> via Pexels.</li>
           </ul>
         </details>
       </div>
